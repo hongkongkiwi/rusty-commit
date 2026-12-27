@@ -17,7 +17,7 @@ jobs:
     if: ${{ github.repository == 'hongkongkiwi/rusty-commit' }}
     steps:
       - name: Close conflicted Dependabot PRs
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: prs } = await github.rest.pulls.list({

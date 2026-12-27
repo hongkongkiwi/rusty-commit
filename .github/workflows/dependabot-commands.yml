@@ -50,7 +50,7 @@ jobs:
 
       - name: Get PR info
         id: pr
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: pr } = await github.rest.pulls.get({
@@ -88,7 +88,7 @@ jobs:
 
       - name: Execute recreate command
         if: steps.parse.outputs.command == 'recreate'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             // Close the current PR

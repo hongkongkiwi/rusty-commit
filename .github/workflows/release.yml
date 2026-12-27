@@ -41,7 +41,7 @@ jobs:
             target: aarch64-unknown-linux-gnu
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -82,7 +82,7 @@ jobs:
             target: x86_64-pc-windows-msvc
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install OpenSSL (macOS)
         if: matrix.target == 'x86_64-apple-darwin' || matrix.target == 'aarch64-apple-darwin'
@@ -126,7 +126,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download all binaries
         uses: actions/download-artifact@v7
@@ -202,7 +202,7 @@ jobs:
       CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -241,7 +241,7 @@ jobs:
             deb_arch: arm64
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -291,7 +291,7 @@ jobs:
             rpm_arch: aarch64
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download release binary
         uses: actions/download-artifact@v7
@@ -376,7 +376,7 @@ jobs:
             apk_arch: aarch64
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up QEMU for Docker
         if: matrix.arch == 'amd64'
@@ -596,7 +596,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download Linux musl binaries (amd64)
         uses: actions/download-artifact@v7
@@ -660,7 +660,7 @@ jobs:
       HOMEBREW_REPO_UPDATE_TOKEN: ${{ secrets.HOMEBREW_REPO_UPDATE_TOKEN }}
     steps:
       - name: Checkout homebrew-rusty-commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/homebrew-rusty-commit
           token: ${{ secrets.HOMEBREW_REPO_UPDATE_TOKEN }}
@@ -777,7 +777,7 @@ jobs:
       PRECOMMIT_REPO_UPDATE_TOKEN: ${{ secrets.PRECOMMIT_REPO_UPDATE_TOKEN }}
     steps:
       - name: Checkout precommit-rusty-commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/precommit-rusty-commit
           token: ${{ secrets.PRECOMMIT_REPO_UPDATE_TOKEN }}
@@ -824,7 +824,7 @@ jobs:
       ACTIONS_REPO_UPDATE_TOKEN: ${{ secrets.ACTIONS_REPO_UPDATE_TOKEN }}
     steps:
       - name: Checkout action-rusty-commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/action-rusty-commit
           token: ${{ secrets.ACTIONS_REPO_UPDATE_TOKEN }}
@@ -866,7 +866,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout scoop-bucket
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/scoop-rusty-commit
           token: ${{ secrets.SCOOP_REPO_UPDATE_TOKEN }}
@@ -939,7 +939,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout winget-pkgs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: microsoft/winget-pkgs
           token: ${{ secrets.WINGET_PKGS_TOKEN }}
@@ -965,7 +965,7 @@ jobs:
           echo "SHA256 x86_64-windows: $SHA256_X86_64_WINDOWS"
 
       - name: Checkout winget-pkgs fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/winget-pkgs
           token: ${{ env.WINGET_PKGS_TOKEN }}
@@ -984,7 +984,7 @@ jobs:
           mkdir -p winget-pkgs/manifests/h/hongkongkiwi/rusty-commit/${VERSION}
 
       - name: Checkout packaging templates
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: packaging-templates
           sparse-checkout: |
@@ -1042,7 +1042,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout packaging templates
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: packaging-templates
           sparse-checkout: |
@@ -1132,7 +1132,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout nixpkgs-overlays
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: hongkongkiwi/nixpkgs-overlays
           token: ${{ secrets.GH_TOKEN }}
@@ -1161,7 +1161,7 @@ jobs:
           echo "SHA256 aarch64-linux-musl: $SHA256_AARCH64_LINUX"
 
       - name: Checkout packaging templates
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: packaging-templates
           sparse-checkout: |
@@ -1215,7 +1215,7 @@ jobs:
           echo "version=$VERSION" >> $env:GITHUB_OUTPUT
 
       - name: Checkout packaging templates
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: packaging-templates
           sparse-checkout: |
@@ -1313,7 +1313,7 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download musl binary
         uses: actions/download-artifact@v7
